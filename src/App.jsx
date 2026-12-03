@@ -4,33 +4,48 @@ import DarkModeToggle from './components/DarkModeToggle'
 import Cart from './components/Cart'
 
 const App = () => {
-  // TODO: Implement state for dark mode toggle
+  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [cart, setCart] = useState([])
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
-  // TODO: Implement state for cart management
+  const toggleDarkMode = () => setIsDarkMode((current) => !current)
 
-  // TODO: Implement state for category filtering
+  const addToCart = (product) => {
+    setCart((current) => [...current, product])
+  }
 
   return (
-    <div>
+    <div
+      style={
+        isDarkMode
+          ? { minHeight: '100vh', backgroundColor: '#242424', color: 'white', padding: '20px' }
+          : { minHeight: '100vh', backgroundColor: 'white', color: '#213547', padding: '20px' }
+      }
+    >
       <h1>🛒 Shopping App</h1>
       <p>
         Welcome! Your task is to implement filtering, cart management, and dark
         mode.
       </p>
 
-      {/* TODO: Render DarkModeToggle and implement dark mode functionality */}
+      <DarkModeToggle isDarkMode={isDarkMode} onToggle={toggleDarkMode} />
 
-      {/* TODO: Implement category filter dropdown */}
       <label>Filter by Category: </label>
-      <select>
+      <select
+        value={selectedCategory}
+        onChange={(event) => setSelectedCategory(event.target.value)}
+      >
         <option value="all">All</option>
         <option value="Fruits">Fruits</option>
         <option value="Dairy">Dairy</option>
       </select>
 
-      <ProductList />
+      <ProductList
+        selectedCategory={selectedCategory}
+        onAddToCart={addToCart}
+      />
 
-      {/* TODO: Implement and render Cart component */}
+      <Cart cartItems={cart} />
     </div>
   )
 }
